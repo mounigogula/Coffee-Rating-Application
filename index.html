@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Great Coffee Rating App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>The Great Coffee Rating App</h1>
+    <div class="coffee-list">
+        {% for coffee in coffees %}
+        <div class="coffee-item">
+            <img src="{{ coffee.image_url }}" alt="{{ coffee.name }}">
+            <h3>{{ coffee.name }}</h3>
+            <p>{{ coffee.description }}</p>
+            <p>Votes: <span id="votes-{{ coffee.id }}">{{ coffee.votes }}</span></p>
+            <button onclick="voteCoffee({{ coffee.id }})">Vote +</button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script>
+        function voteCoffee(coffeeId) {
+            fetch(`/vote/${coffeeId}`, { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById(`votes-${coffeeId}`).innerText = data.votes;
+                });
+        }
+    </script>
+</body>
+</html>

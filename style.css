@@ -1,0 +1,36 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f7f3ef;
+    text-align: center;
+}
+h1 {
+    color: #6f4e37;
+}
+.coffee-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.coffee-item {
+    background: #fff;
+    border-radius: 10px;
+    margin: 15px;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.coffee-item img {
+    width: 100%;
+    border-radius: 8px;
+}
+button {
+    background-color: #6f4e37;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #8b5e3c;
+}
